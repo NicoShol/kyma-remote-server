@@ -1,6 +1,7 @@
 #!/bin/bash
 # Brings the server's clones up to date with GitHub's main, as deploy: git pull, then uv sync.
-# The daily update (cron/kyma-daily.sh) never pulls by itself: run this after merging a PR.
+# The daily update (cron/kyma-daily.sh) runs it first, at 00:00, 06:00, 12:00 and 18:00 UTC: a merged
+# PR reaches prod within 6 hours. Run it by hand to deploy a merge right away.
 #   from the laptop: ssh deploy@46.224.142.195 '~/kyma-setup/deploy/update-code.sh'
 #   one repo only:   ssh deploy@46.224.142.195 '~/kyma-setup/deploy/update-code.sh openai-ads-api'
 # Waits for a running daily update to finish (same lock), so the code never changes under it.
